@@ -1,0 +1,24 @@
+[package]
+name = "auth-service-api"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+auth-service-core = { path = "../auth-service-core" }
+
+axum = "0.8.9"
+config = "0.15.27"
+dotenvy = "0.15.7"
+jiff = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tower = "0.5.3"
+tower-http = { version = "0.7.1", features = ["trace", "cors"] }
+tracing = { workspace = true }
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+utoipa = { workspace = true }
+utoipa-axum = "0.3.0"
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum", "vendored"] }
+uuid = { workspace = true }

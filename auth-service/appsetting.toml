@@ -1,0 +1,25 @@
+[app_setting]
+host = "0.0.0.0"
+port = 4242
+
+[app_setting.cors]
+allow_credentials = false
+allow_headers = "*"
+allow_methods = "*"
+allow_private_network = true
+allow_origin = "*"
+expose_headers = "*"
+max_age_from_secs = 3600
+
+[argon2_hasher_setting]
+pepper = "test-pepper-do-not-use-in-prod"
+algorithm = "argon2id"
+version = 0x13
+memory_cost = 19456
+time_cost = 2
+parallelism = 1
+output_len = 32
+
+[token_service_setting]
+access_ttl_in_minuts = 15
+refresh_ttl_in_minuts = 21600

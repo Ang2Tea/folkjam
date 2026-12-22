@@ -1,0 +1,19 @@
+[package]
+name = "auth-service-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+argon2 = "0.6.0"
+diesel = { version = "2.4.1", features = ["numeric", "uuid", "serde_json", "jiff"] }
+diesel-async = { version = "0.10.1", features = ["deadpool", "migrations", "postgres"] }
+diesel_migrations = "2.4.0"
+jiff = { workspace = true }
+jsonwebtoken = { version="12.0.0", features = ["rust_crypto"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
