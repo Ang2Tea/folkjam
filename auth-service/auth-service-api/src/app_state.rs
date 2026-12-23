@@ -2,6 +2,7 @@ use std::error::Error;
 
 use auth_service_core::{
     application::Service,
+    contracts::usecases::{LoginUsecase, RefreshTokensUsecase, RegistrationUsecase},
     infrastructure::{
         argon2_hasher::Argon2Hasher, diesel_repositories::DieselRepository,
         in_memory_repository::InMemoryRefreshRepository, token_service::TokenService,
@@ -11,7 +12,12 @@ use auth_service_core::{
 use crate::app_config::AppConfig;
 
 #[derive(Clone)]
-pub struct AppStateTemplate<RU, LU, RTU> {
+pub struct AppStateTemplate<RU, LU, RTU>
+where
+    RU: RegistrationUsecase,
+    LU: LoginUsecase,
+    RTU: RefreshTokensUsecase,
+{
     pub registration_usecase: RU,
     pub login_usecase: LU,
     pub refresh_tokens_usecase: RTU,
