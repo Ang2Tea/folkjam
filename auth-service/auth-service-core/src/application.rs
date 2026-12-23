@@ -1,3 +1,4 @@
+use jiff::Timestamp;
 use uuid::Uuid;
 
 use crate::{
@@ -126,9 +127,13 @@ where
             .find_by_hash(&input.refresh_token)
             .await?;
 
-        let token_pair = self.token_service.issue_pair(token.user_id, None).await?;
-
         self.refresh_repository.revoke(token.token_hash).await?;
+
+        if token.expires_at <= Timestamp::now() {
+            return Err(RefreshTokensError::TokenExpired);
+        }
+
+        let token_pair = self.token_service.issue_pair(token.user_id, None).await?;
 
         let refresh_token = RefreshToken {
             token_hash: token_pair.refresh_token.clone(),

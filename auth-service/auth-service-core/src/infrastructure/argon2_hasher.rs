@@ -9,19 +9,19 @@ use crate::contracts::ports::{PasswordHasher, PasswordHasherError};
 
 #[derive(Debug, Clone, thiserror::Error)]
 pub enum Argon2HasherError {
-    #[error("Cannot parse algorithm {0}")]
+    #[error("cannot parse algorithm {0}")]
     ParseAlgorithm(String),
 
-    #[error("Cannot parse version {0}")]
+    #[error("cannot parse version {0}")]
     ParseVersion(u32),
 
-    #[error("Cannot parse params {0}")]
+    #[error("cannot parse params {0}")]
     ParseParams(String),
 
-    #[error("Papper too long; Papper len {0}")]
+    #[error("papper too long; Papper len {0}")]
     SecretTooLong(usize),
 
-    #[error("Unknown error. {0}")]
+    #[error("unknown error. {0}")]
     Other(String),
 }
 

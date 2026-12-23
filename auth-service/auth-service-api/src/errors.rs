@@ -112,6 +112,9 @@ impl From<RefreshTokensError> for AppError {
             RefreshTokensError::PasswordHasher(e) => e.into(),
             RefreshTokensError::Repository(e) => e.into(),
             RefreshTokensError::TokenService(e) => e.into(),
+            RefreshTokensError::TokenExpired => {
+                AppError::new(StatusCode::UNAUTHORIZED, err.to_string())
+            }
         }
     }
 }

@@ -10,7 +10,7 @@ use crate::{app_state::AppState, errors::AppError};
 
 const AUTH_TAG: &str = "Auth";
 
-#[tracing::instrument(skip(state))]
+#[tracing::instrument(skip_all, fields(?req.email))]
 #[utoipa::path(
     post,
     path = "/register",
@@ -30,7 +30,7 @@ async fn register(
     Ok((StatusCode::CREATED, Json(result)))
 }
 
-#[tracing::instrument(skip(state))]
+#[tracing::instrument(skip_all, fields(?req.email))]
 #[utoipa::path(
     post,
     path = "/login",
@@ -50,7 +50,7 @@ async fn login(
     Ok(Json(result))
 }
 
-#[tracing::instrument(skip(state))]
+#[tracing::instrument(skip_all)]
 #[utoipa::path(
     post,
     path = "/refresh",

@@ -14,7 +14,7 @@ pub enum RegistrationError {
     #[error(transparent)]
     Repository(#[from] RepositoryError),
 
-    #[error("Email address {0} is already taken")]
+    #[error("email address {0} is already taken")]
     EmailTaken(String),
 
     #[error(transparent)]
@@ -36,7 +36,7 @@ pub enum LoginError {
     #[error(transparent)]
     Repository(#[from] RepositoryError),
 
-    #[error("Incorrect password")]
+    #[error("incorrect password")]
     IncorrectPassword,
 
     #[error(transparent)]
@@ -56,11 +56,14 @@ pub enum RefreshTokensError {
     #[error(transparent)]
     Repository(#[from] RepositoryError),
 
-    #[error("Incorrect password")]
+    #[error("incorrect password")]
     IncorrectPassword,
 
     #[error(transparent)]
     TokenService(#[from] TokenServiceError),
+
+    #[error("token expired")]
+    TokenExpired,
 }
 
 pub trait RefreshTokensUsecase: Clone + Send + Sync + 'static {

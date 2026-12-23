@@ -4,7 +4,7 @@ use crate::contracts::dtos::TokenResponse;
 
 #[derive(Debug, Clone, thiserror::Error)]
 pub enum PasswordHasherError {
-    #[error("Unknown error. {0}")]
+    #[error("unknown error. {0}")]
     Other(String),
 }
 
@@ -23,7 +23,7 @@ pub trait PasswordHasher: Clone + Send + Sync + 'static {
 
 #[derive(Debug, Clone, thiserror::Error)]
 pub enum TokenServiceError {
-    #[error("Unknown error. {0}")]
+    #[error("unknown error. {0}")]
     Other(String),
 }
 

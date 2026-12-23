@@ -12,7 +12,7 @@ use crate::{
 };
 
 impl UserRepository for DieselRepository {
-    #[tracing::instrument(skip(self))]
+    #[tracing::instrument(skip_all, fields(?user.id, ?user.email))]
     async fn create(&self, user: User) -> Result<(), RepositoryError> {
         let conn = &mut self.get_conn().await?;
 
