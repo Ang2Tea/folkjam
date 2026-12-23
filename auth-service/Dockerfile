@@ -1,5 +1,5 @@
 ARG RUST_VERSION=1.99
-ARG APP_NAME=auth-service
+ARG APP_NAME=auth-service-api
 
 FROM rust:${RUST_VERSION}-alpine AS build
 ARG APP_NAME
@@ -8,8 +8,8 @@ WORKDIR /app
 
 RUN apk add --no-cache clang lld musl-dev git libressl-dev
 
-RUN --mount=type=bind,source=vending-service-api,target=vending-service-api \
-    --mount=type=bind,source=vending-service-core,target=vending-service-core \
+RUN --mount=type=bind,source=auth-service-api,target=auth-service-api \
+    --mount=type=bind,source=auth-service-core,target=auth-service-core \
     --mount=type=bind,source=Cargo.toml,target=Cargo.toml \
     --mount=type=bind,source=Cargo.lock,target=Cargo.lock \
     --mount=type=bind,source=migrations,target=migrations \
